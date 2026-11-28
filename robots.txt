@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://damebadiane018-pixel.github.io/rawaq-alkhidma-wal-nazar/sitemap.xml
