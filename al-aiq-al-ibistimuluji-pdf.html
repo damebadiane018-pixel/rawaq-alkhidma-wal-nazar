@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; form-action 'self'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>العائق الإبستمولوجي في الفكر الوهابي — رواق الخدمة والنظر</title>
 <meta name="description" content="بحث فلسفي في 17 صفحة يسأل أين يقع عائق الفهم الديني: في النص أم في الذات التي تقرؤه؟ يستعير مفهوم «العائق الإبستمولوجي» من غاستون باشلار ويمتحنه في ثلاث وقائع من التاريخ الاجتماعي السعودي، ثم يزنه بنظرية الخدمة ويستخرج من أبيات الشيخ أحمد بمبا (1853 – 1927م) سبعة مفاهيم. ويخلص إلى أن أصل العائق في النفس، وأن دواءه التربية والخدمة.">
 <link rel="canonical" href="https://damebadiane018-pixel.github.io/rawaq-alkhidma-wal-nazar/al-aiq-al-ibistimuluji-pdf.html">
@@ -532,7 +532,7 @@ const ST={ok:"موثَّق",p:"موثَّق جزئيًا",n:"غير محدد",m:
 const EMAIL="dameawabadiane@gmail.com";
 const S={tab:"books",phase:"all",q:"",lstat:"all",lq:"",lcity:"all"};
 const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate=d=>{const [y,m,dd]=d.split('-').map(Number);return dd+' '+MONTHS[m-1]+' '+y};
 const norm=s=>String(s).replace(/[ً-ٰٟ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
 const words=p=>p.body.reduce((n,b)=>n+(b.t?b.t.split(/\s+/).length:0)+(b.items?b.items.reduce((m,i)=>m+String(i.t||i.a||i).split(/\s+/).length,0):0)+(b.rows?b.rows.reduce((m,r)=>m+(Array.isArray(r)?r.join(' ').split(/\s+/).length:0),0):0),0);
@@ -738,7 +738,6 @@ function vNotFound(){return `<div class="wrap"><div class="page-h"><h1>الصف�
 
 /* ---------- counters & comments ---------- */
 const DISQUS_SHORTNAME="rawaq-alkhidma-wal-nazar"; // ضع هنا اسم موقعك في Disqus بعد التسجيل (مثال: "rawaq-khidma")
-const CNT={base:'https://countapi.mileshilliard.com/api/v1',ns:'rawaq-khidma-nazar'};
 const MEM=new Set();
 function once(k,ttl){const key='rq:'+k,now=Date.now();
   try{const t=+localStorage.getItem(key)||0;if(now-t<ttl)return false;localStorage.setItem(key,String(now));return true}
@@ -854,7 +853,7 @@ function trUrl(p,l){return 'https://'+tgHost()+new URL(itemUrl(p)).pathname+'?_x
 const gtDoc=l=>'https://translate.google.com/?sl=ar&tl='+encodeURIComponent(l)+'&op=docs';
 const trOpts=()=>TL.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
 function trBar(p){return `<div class="trbar"><span class="ti">${ICON.globe}</span><label for="trl">اقرأ بلغة أخرى (ترجمة آلية عبر Google)</label><select id="trl" data-id="${esc(p.id)}"><option value="">اختر اللغة</option>${trOpts()}</select></div>`}
-function trPanel(){return `<div class="trp"><b>ترجمة ملف PDF إلى لغة أخرى</b><p>١. حمّل الكتاب بزر «تحميل PDF».</p><p>٢. اختر اللغة ثم اضغط «فتح المترجم».</p><p>٣. في صفحة Google Translate (تبويب «المستندات») ارفع الملف.</p><div class="trrow"><select id="trd" aria-label="اختر اللغة">${trOpts()}</select><a class="btn gold sm" id="trgo" target="_blank" rel="noopener" href="${gtDoc('fr')}">فتح المترجم</a></div><p class="trn">الترجمة آلية وقد تخطئ في المصطلحات الفلسفية؛ والنص العربي هو الأصل.</p></div>`}
+function trPanel(){return `<div class="trp"><b>ترجمة ملف PDF إلى لغة أخرى</b><p>١. حمّل الكتاب بزر «تحميل PDF».</p><p>٢. اختر اللغة ثم اضغط «فتح المترجم».</p><p>٣. في صفحة Google Translate (تبويب «المستندات») ارفع الملف.</p><div class="trrow"><select id="trd" aria-label="اختر اللغة">${trOpts()}</select><a class="btn gold sm" id="trgo" target="_blank" rel="noopener noreferrer" href="${gtDoc('fr')}">فتح المترجم</a></div><p class="trn">الترجمة آلية وقد تخطئ في المصطلحات الفلسفية؛ والنص العربي هو الأصل.</p></div>`}
 
 
 /* ---------- أبيات الشيخ أحمد بمبا: المدخل والشريط الجاري ---------- */
@@ -964,7 +963,7 @@ document.addEventListener('click',async e=>{
   if(t.dataset.fnb){const el=document.getElementById('fnr-'+t.dataset.fnb);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});flash(el)}return}
   if('read' in t.dataset){const p=findItem(t.dataset.read),box=$('#pdfv');if(!p||!box)return;
     if(box.innerHTML){box.innerHTML='';t.textContent='قراءة على الموقع';return}
-    box.innerHTML='<div class="pdfbar"><span>قراءة الكتاب داخل الصفحة</span><a href="'+esc(p.file)+'" target="_blank" rel="noopener">فتح في تبويب جديد</a></div><iframe class="pdf" src="'+esc(p.file)+'#view=FitH" title="'+esc(p.title)+'"></iframe>';
+    box.innerHTML='<div class="pdfbar"><span>قراءة الكتاب داخل الصفحة</span><a href="'+esc(p.file)+'" target="_blank" rel="noopener noreferrer">فتح في تبويب جديد</a></div><iframe class="pdf" src="'+esc(p.file)+'#view=FitH" title="'+esc(p.title)+'"></iframe>';
     t.textContent='إخفاء القارئ';if(once('read-'+p.id,365*864e5))track('read-'+p.id,'قراءة: '+p.id);box.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(t.dataset.tab){S.tab=t.dataset.tab;S.q='';const y=scrollY;route();scrollTo(0,y);return}
   if(t.dataset.phase){S.phase=t.dataset.phase;const y=scrollY;route();scrollTo(0,y);return}
