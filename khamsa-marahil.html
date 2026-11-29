@@ -732,7 +732,7 @@ function once(k,ttl){const key='rq:'+k,now=Date.now();
   catch(e){if(MEM.has(key))return false;MEM.add(key);return true}}
 function parseCount(txt){try{const j=JSON.parse(txt);if(typeof j==='number')return j;if(j&&typeof j==='object'){const v=j.value??j.count??(j.data&&(j.data.value??j.data));return Number(v)}}catch(e){}const n=Number(String(txt).trim());return isFinite(n)?n:NaN}
 /* ---------- إحصاءات خاصة بصاحب الموقع (GoatCounter) ---------- */
-const GC_CODE='';
+const GC_CODE='rawaq-khidma';
 let _gcq=[],_gcOn=false;
 function track(name,title){if(!GC_CODE)return;
   try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:title||name,event:true});else _gcq.push([name,title])}catch(e){}}
